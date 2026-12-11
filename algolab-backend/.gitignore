@@ -1,0 +1,5 @@
+target/
+.env
+market-data/
+*.iml
+.idea/

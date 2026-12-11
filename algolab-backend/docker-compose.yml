@@ -1,0 +1,24 @@
+# Local development stack. The "dev" profile disables the Secure cookie flag so plain http works.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: algolab
+      POSTGRES_USER: algolab
+      POSTGRES_PASSWORD: algolab
+    ports: ["5432:5432"]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+  api:
+    build: .
+    depends_on: [db]
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DATABASE_URL: jdbc:postgresql://db:5432/algolab
+      DATABASE_USER: algolab
+      DATABASE_PASSWORD: algolab
+      MARKET_DATA_CSV_DIR: /data/market-data
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes: ["./market-data:/data/market-data:ro"]
+    ports: ["8080:8080"]
+volumes:
+  dbdata:

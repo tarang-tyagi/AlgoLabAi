@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: algolab-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/algolab}
+    username: ${DATABASE_USER:algolab}
+    password: ${DATABASE_PASSWORD:algolab}
+  flyway:
+    enabled: true
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: always
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: true
+  jackson:
+    default-property-inclusion: always
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: ALGOLAB_SESSION
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:true}
+        same-site: lax
+
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:false}
+
+algolab:
+  allowed-origins: ${ALLOWED_ORIGINS:}
+  app-base-url: ${APP_BASE_URL:http://localhost:5173}
+  csrf-cookie-domain: ${CSRF_COOKIE_DOMAIN:}
+  terms-version: ${TERMS_VERSION:draft}
+  engine-version: ${ENGINE_VERSION:algolab-engine/1.0.0}
+  supported-markets: [NASDAQ, NYSE, NSE, BSE, LSE]
+  supported-timeframes: [1d, 15m]
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:}
+    log-links: ${MAIL_LOG_LINKS:false}
+  llm:
+    provider: ${LLM_PROVIDER:gemini}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:}
+    daily-message-limit: ${LLM_DAILY_LIMIT:200}
+  market-data:
+    provider: ${MARKET_DATA_PROVIDER:yahoo-nse}
+    csv-dir: ${MARKET_DATA_CSV_DIR:./market-data}
+  backtest:
+    max-candles: ${BACKTEST_MAX_CANDLES:20000}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:5173/api/auth/google/callback}

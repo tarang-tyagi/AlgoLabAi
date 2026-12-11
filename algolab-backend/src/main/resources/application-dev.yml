@@ -1,0 +1,14 @@
+# Local development only. Never use this profile in production.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+algolab:
+  mail:
+    log-links: true

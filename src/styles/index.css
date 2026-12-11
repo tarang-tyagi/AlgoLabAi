@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-canvas: 247 248 250;
+    --c-surface: 255 255 255;
+    --c-sidebar: 240 242 245;
+    --c-line: 221 225 231;
+    --c-ink: 23 25 29;
+    --c-ink-2: 98 106 117;
+    --c-ink-muted: 137 145 156;
+    --c-brand: 36 87 197;
+    --c-brand-hover: 29 70 159;
+    --c-pos: 22 131 93;
+    --c-neg: 196 61 69;
+    --c-warn: 183 121 31;
+    --c-tint: 237 243 255;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --c-canvas: 15 18 24;
+    --c-surface: 23 27 36;
+    --c-sidebar: 19 23 31;
+    --c-line: 42 49 62;
+    --c-ink: 238 241 246;
+    --c-ink-2: 160 170 186;
+    --c-ink-muted: 115 125 142;
+    --c-brand: 79 131 241;
+    --c-brand-hover: 107 151 245;
+    --c-pos: 45 190 137;
+    --c-neg: 235 95 103;
+    --c-warn: 229 169 60;
+    --c-tint: 28 45 79;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans text-base antialiased; }
+  h1 { @apply text-[28px] font-semibold leading-9 tracking-tight; }
+  h2 { @apply text-[19px] font-semibold leading-7; }
+  h3 { @apply text-[15px] font-semibold leading-6; }
+  :focus-visible { outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
