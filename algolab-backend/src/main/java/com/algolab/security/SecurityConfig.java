@@ -61,10 +61,12 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, AppProperties props, ObjectMapper mapper,
-                                    @Value("${server.servlet.session.cookie.secure:true}") boolean secureCookie) throws Exception {
+                                    @Value("${server.servlet.session.cookie.secure:true}") boolean secureCookie,
+                                    @Value("${server.servlet.session.cookie.same-site:none}") String sameSite) throws Exception {
+        String csrfSameSite = secureCookie && "none".equalsIgnoreCase(sameSite) ? "None" : "Lax";
         CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfRepository.setCookieCustomizer(cookie -> {
-            cookie.path("/").sameSite("Lax").secure(secureCookie);
+            cookie.path("/").sameSite(csrfSameSite).secure(secureCookie);
             if (props.csrfCookieDomain() != null && !props.csrfCookieDomain().isBlank()) {
                 cookie.domain(props.csrfCookieDomain());
             }

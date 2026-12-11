@@ -34,7 +34,7 @@ server:
         name: ALGOLAB_SESSION
         http-only: true
         secure: ${SESSION_COOKIE_SECURE:true}
-        same-site: lax
+        same-site: ${SESSION_COOKIE_SAME_SITE:none}
 
 springdoc:
   api-docs:

@@ -31,10 +31,12 @@ The `dev` profile turns off the Secure cookie flag so plain http works, enables 
 
 | Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | PostgreSQL 16. Flyway runs `V1__init.sql` on start. |
-| `SESSION_COOKIE_SECURE` | Defaults to true. Keep true behind HTTPS. |
-| `APP_BASE_URL` | Frontend origin, used in password reset links. |
-| `ALLOWED_ORIGINS` | Comma list for CORS. Leave empty for same-origin deployment (recommended). |
+| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | PostgreSQL 16. Flyway runs `V1__init.sql` and `V2__google_auth.sql` on start. |
+| `SESSION_COOKIE_SECURE` | Defaults to true. Keep `true` in production (required for `SameSite=None`). |
+| `SESSION_COOKIE_SAME_SITE` | Defaults to `none` for cross-site Vercel + Render deployments (`lax` in `dev` profile). |
+| `APP_BASE_URL` | Frontend origin, e.g. `https://algolabai.vercel.app`. |
+| `ALLOWED_ORIGINS` | Comma list for credentialed CORS, e.g. `https://algolabai.vercel.app`. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Google OAuth2 credentials and callback, e.g. `https://algolabai.onrender.com/api/auth/google/callback`. |
 | `CSRF_COOKIE_DOMAIN` | Only for same-site, cross-subdomain setups. |
 | `FORWARD_HEADERS_STRATEGY` | Set to `framework` behind a reverse proxy so client IPs are correct for rate limiting. |
 | `LLM_API_KEY`, `LLM_MODEL`, `LLM_DAILY_LIMIT` | Anthropic Messages API. Without a key, AI endpoints return 503 with a clear message. |

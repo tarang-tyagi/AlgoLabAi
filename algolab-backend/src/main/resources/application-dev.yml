@@ -4,6 +4,7 @@ server:
     session:
       cookie:
         secure: false
+        same-site: lax
 springdoc:
   api-docs:
     enabled: true
